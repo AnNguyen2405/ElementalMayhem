@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://lqanr46t1ela"]
+
+[ext_resource type="Script" uid="uid://dwkdio7k3tnoq" path="res://Scene/Gameplay/entity/script/Hero/skills/vampirism.gd" id="1_j7sbf"]
+
+[node name="Vampirism" type="Node2D" unique_id=1817985585]
+script = ExtResource("1_j7sbf")

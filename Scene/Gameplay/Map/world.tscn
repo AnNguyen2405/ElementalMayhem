@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0wtbebigf3lf"]
+
+[ext_resource type="Script" uid="uid://bwilq31wxs7vm" path="res://Scene/Gameplay/Map/map_manager.gd" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://b5gddaejdf17x" path="res://Scene/Gameplay/Map/entities/Scene/hero.tscn" id="2_fj7yv"]
+
+[node name="Gameplay" type="Node2D" unique_id=860861974]
+
+[node name="Map" type="Node2D" parent="." unique_id=231056744]
+script = ExtResource("1_fj7yv")
+
+[node name="Hero" parent="." unique_id=662806253 instance=ExtResource("2_fj7yv")]

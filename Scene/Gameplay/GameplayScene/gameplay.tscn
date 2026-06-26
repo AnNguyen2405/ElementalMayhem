@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://crmw1f1uttbrg"]
+
+[ext_resource type="Script" uid="uid://v7up4xdf8c2y" path="res://Scene/Gameplay/GameplayScene/gameplay.gd" id="1_tfsbb"]
+[ext_resource type="FontFile" uid="uid://ctbc46p7sccy7" path="res://webfontkit-BoldPixels/boldpixels.woff2" id="2_ld8ru"]
+[ext_resource type="FontFile" uid="uid://wef0n03pu4pf" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="3_15htp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l00fo"]
+bg_color = Color(0.60835326, 0.6302894, 0.20799178, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6gq8"]
+bg_color = Color(0.8392157, 0.05882353, 0.21568628, 1)
+
+[node name="Gameplay" type="ColorRect" unique_id=126913804]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("1_tfsbb")
+metadata/_edit_lock_ = true
+
+[node name="Pause" type="Button" parent="." unique_id=34068580]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 11.0
+offset_right = 176.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("2_ld8ru")
+text = "Pause placeholder"
+
+[node name="Kill" type="Button" parent="." unique_id=1574477550]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 55.0
+offset_right = 173.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("2_ld8ru")
+text = "Kill player"
+
+[node name="Point" type="Label" parent="." unique_id=98457685]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("3_15htp")
+theme_override_font_sizes/font_size = 50
+text = "0"
+metadata/_edit_lock_ = true
+
+[node name="HPBar" type="ProgressBar" parent="." unique_id=544430348]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 13.0
+offset_right = 562.0
+offset_bottom = 29.0
+theme_override_styles/background = SubResource("StyleBoxFlat_l00fo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_q6gq8")
+max_value = 300.0
+step = 1.0
+show_percentage = false
+
+[node name="HpValue" type="Label" parent="." unique_id=836861191]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 13.0
+offset_right = 410.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("3_15htp")
+text = "
+"
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Kill" to="." method="_on_kill_pressed"]

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://1l1kv2p6jou4"]
+
+[ext_resource type="Script" uid="uid://boffwd37nn3jf" path="res://SkillSelection/skill_selection.gd" id="1_sgucl"]
+[ext_resource type="Script" uid="uid://cfn27hil281sw" path="res://SkillSelection/skill_selection_control.gd" id="2_00dqk"]
+[ext_resource type="PackedScene" uid="uid://bubh50p1dejvq" path="res://fade_transition.tscn" id="2_7gesm"]
+
+[node name="SkillSelection" type="Control" unique_id=1127279859 node_paths=PackedStringArray("inventory_controller")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_sgucl")
+inventory_controller = NodePath("SkillCenter/SkillSelectionControl")
+
+[node name="SkillCenter" type="CenterContainer" parent="." unique_id=1893646630]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+offset_right = 1150.0
+offset_bottom = 649.0
+
+[node name="SkillSelectionControl" type="Control" parent="SkillCenter" unique_id=221922896]
+layout_mode = 2
+script = ExtResource("2_00dqk")
+
+[node name="SkillBox" type="VBoxContainer" parent="SkillCenter" unique_id=32327721]
+layout_mode = 2
+
+[node name="Skill Selection" type="Label" parent="SkillCenter/SkillBox" unique_id=1711145404]
+layout_mode = 2
+text = "skill Selection"
+
+[node name="Subtitle" type="Label" parent="SkillCenter/SkillBox" unique_id=899328251]
+layout_mode = 2
+text = "Please choose your skill!"
+
+[node name="SkillNameLabel" type="Label" parent="SkillCenter/SkillBox" unique_id=1622954768]
+layout_mode = 2
+
+[node name="SkillIconRect" type="TextureRect" parent="SkillCenter/SkillBox" unique_id=329193382]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuButton" type="MenuButton" parent="SkillCenter/SkillBox" unique_id=933935930]
+layout_mode = 2
+text = "Skill"
+
+[node name="Next" type="Button" parent="SkillCenter/SkillBox" unique_id=928819989]
+layout_mode = 2
+text = "Next"
+
+[node name="FetchSkillButton" type="Button" parent="SkillCenter/SkillBox" unique_id=975689002]
+layout_mode = 2
+text = "Fetch Skill"
+
+[node name="APIRequest" type="HTTPRequest" parent="SkillCenter/SkillBox" unique_id=83367533]
+
+[node name="ImageRequest" type="HTTPRequest" parent="SkillCenter/SkillBox" unique_id=2059092770]
+
+[node name="fade_transition" parent="." unique_id=1392131087 instance=ExtResource("2_7gesm")]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[connection signal="pressed" from="SkillCenter/SkillBox/Next" to="." method="_on_next_pressed"]

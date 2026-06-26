@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bdqry02f2h1bt"]
+
+[ext_resource type="Script" uid="uid://c8pfmdgye3tsa" path="res://Scene/Gameplay/entity/script/enemy/swampling_spawn_manager.gd" id="1_eoloe"]
+
+[node name="SwamplingSpawnManager" type="Node2D" unique_id=975526276]
+script = ExtResource("1_eoloe")
+
+[node name="Timer" type="Timer" parent="." unique_id=1193049684]
+wait_time = 5.0
+autostart = true

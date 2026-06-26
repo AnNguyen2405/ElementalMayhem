@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://c0o4k37opflju"]
+
+[ext_resource type="Texture2D" uid="uid://dieuuambm6wp8" path="res://Asset/Flat game UI set 2 FREE/Flat game UI set 2 FREE/Flat game UI set 2 FREE-01.svg" id="1_bnsej"]
+
+[resource]
+atlas = ExtResource("1_bnsej")
+region = Rect2(1849.1144, 1212.9918, 390.78162, 309.8568)

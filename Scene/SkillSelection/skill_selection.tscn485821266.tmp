@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://1l1kv2p6jou4"]
+
+[ext_resource type="Script" uid="uid://boffwd37nn3jf" path="res://Scene/SkillSelection/skill_selection.gd" id="1_sgucl"]
+[ext_resource type="Script" uid="uid://cfn27hil281sw" path="res://Scene/SkillSelection/skill_selection_control.gd" id="2_00dqk"]
+[ext_resource type="FontFile" uid="uid://wef0n03pu4pf" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="2_16b6t"]
+[ext_resource type="Texture2D" uid="uid://bhsh3tlrshvho" path="res://Scene/Background/Background_space.png" id="2_a5a0s"]
+[ext_resource type="PackedScene" uid="uid://7m0yy8fh550u" path="res://Scene/fade_transition.tscn" id="3_a4md1"]
+
+[node name="SkillSelection" type="Control" unique_id=1127279859 node_paths=PackedStringArray("skill_selection_controller")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_sgucl")
+skill_selection_controller = NodePath("SkillCenter/SkillSelectionControl")
+metadata/_edit_lock_ = true
+
+[node name="Background" type="TextureRect" parent="." unique_id=1544494750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_a5a0s")
+metadata/_edit_lock_ = true
+
+[node name="SkillCenter" type="CenterContainer" parent="." unique_id=1893646630]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -302.5
+offset_right = 257.0
+offset_bottom = 302.5
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="SkillSelectionControl" type="Control" parent="SkillCenter" unique_id=221922896]
+layout_mode = 2
+script = ExtResource("2_00dqk")
+
+[node name="ImageRequest" type="HTTPRequest" parent="SkillCenter/SkillSelectionControl" unique_id=2059092770]
+
+[node name="APIRequest" type="HTTPRequest" parent="SkillCenter/SkillSelectionControl" unique_id=83367533]
+
+[node name="Title" type="VBoxContainer" parent="SkillCenter" unique_id=32327721]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="SkillCenter/Title" unique_id=605288346]
+layout_mode = 2
+
+[node name="Skill Selection" type="Label" parent="SkillCenter/Title" unique_id=1711145404]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_16b6t")
+theme_override_font_sizes/font_size = 50
+text = "Skill Selection"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SkillCenter/Title" unique_id=899328251]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_16b6t")
+theme_override_font_sizes/font_size = 25
+text = "Please choose your desired skill before proceed!"
+
+[node name="Next" type="Button" parent="SkillCenter/Title" unique_id=928819989]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_16b6t")
+theme_override_font_sizes/font_size = 25
+text = "Next"
+
+[node name="FetchSkillButton" type="Button" parent="SkillCenter/Title" unique_id=975689002]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_16b6t")
+theme_override_font_sizes/font_size = 25
+text = "Fetch Skill"
+
+[node name="fade_transition" parent="." unique_id=1392131087 instance=ExtResource("3_a4md1")]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="SkillScroll" type="ScrollContainer" parent="." unique_id=32921347]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.5
+offset_top = -166.0
+offset_right = 201.5
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="SkillGrid" type="GridContainer" parent="SkillScroll" unique_id=1422681610]
+layout_mode = 2
+
+[connection signal="pressed" from="SkillCenter/Title/Next" to="." method="_on_next_pressed"]

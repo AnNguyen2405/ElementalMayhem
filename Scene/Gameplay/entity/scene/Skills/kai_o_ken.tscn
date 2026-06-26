@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://budo5kvudocql"]
+
+[ext_resource type="Script" uid="uid://dthhwha1yxn2r" path="res://Scene/Gameplay/entity/script/Hero/skills/kai_o_ken.gd" id="1_e1kq0"]
+
+[node name="KaiOKen" type="Node2D" unique_id=1179425227]
+script = ExtResource("1_e1kq0")

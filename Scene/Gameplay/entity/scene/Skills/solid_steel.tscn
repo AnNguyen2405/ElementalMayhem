@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://duqvgqrtx67ku"]
+
+[ext_resource type="Script" uid="uid://n011rinkj7oy" path="res://Scene/Gameplay/entity/script/Hero/skills/solid_steel.gd" id="1_itjp3"]
+
+[node name="SolidSteel" type="Node2D" unique_id=1239926205]
+script = ExtResource("1_itjp3")

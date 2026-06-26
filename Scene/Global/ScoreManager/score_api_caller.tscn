@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dilgihneny2sf"]
+
+[ext_resource type="Script" uid="uid://b4mvpg77c670x" path="res://Scene/Global/ScoreManager/score_api_caller.gd" id="1_w2mil"]
+
+[node name="ScoreApiCaller" type="Control" unique_id=1071657095]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w2mil")
+
+[node name="ScoreRequest" type="HTTPRequest" parent="." unique_id=1959916417]

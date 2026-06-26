@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cxk2msj58dytu"]
+
+[ext_resource type="Script" uid="uid://cfn27hil281sw" path="res://Scene/SkillSelection/SkillSelectionAPICall/skill_selection_api_call.gd" id="1_ec8t5"]
+
+[node name="SkillSelectionAPICall" type="Control" unique_id=1544410045]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ec8t5")
+
+[node name="APIRequest" type="HTTPRequest" parent="." unique_id=1302500110]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://3pn37ovw4ecr"]
+
+[ext_resource type="Script" uid="uid://b2bnqgkc5u57o" path="res://Scene/Global/ScoreManager/ScoreManager.gd" id="1_kdxub"]
+
+[node name="HighScore" type="Node2D" unique_id=386983075]
+script = ExtResource("1_kdxub")

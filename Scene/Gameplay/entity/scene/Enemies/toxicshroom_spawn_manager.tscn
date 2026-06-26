@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b2cwfm776whmr"]
+
+[ext_resource type="Script" uid="uid://c2xd1ahuoftmi" path="res://Scene/Gameplay/entity/script/enemy/toxicshroom_spawn_manager.gd" id="1_p5r64"]
+
+[node name="ToxicShroomSpawnManager" type="Node2D" unique_id=975526276]
+script = ExtResource("1_p5r64")
+
+[node name="Timer" type="Timer" parent="." unique_id=1193049684]
+wait_time = 5.0
+autostart = true

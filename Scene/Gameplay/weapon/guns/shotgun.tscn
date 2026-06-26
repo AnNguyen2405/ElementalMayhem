@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dikp5sbo054iq"]
+
+[ext_resource type="PackedScene" uid="uid://6ot2ef0o77o0" path="res://Scene/Gameplay/weapon/guns/weapon.tscn" id="1_hn68x"]
+[ext_resource type="Script" uid="uid://lvque3jckhj2" path="res://Scene/Gameplay/weapon/guns/shotgun.gd" id="2_7oeqp"]
+
+[node name="Weapon" unique_id=1829755126 instance=ExtResource("1_hn68x")]
+script = ExtResource("2_7oeqp")
+bullet_count = 0
+spread_angle = 25.0
+
+[node name="WeaponSprite" parent="." index="1" unique_id=1179978007]
+position = Vector2(-40, 6.0000005)
+texture = null
+region_enabled = true
+region_rect = Rect2(4, 12, 94, 19)
+
+[node name="Muzzle" parent="." index="2" unique_id=840147510]
+position = Vector2(13, -1)

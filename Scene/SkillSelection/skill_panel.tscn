@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://da6f3x1mo3llo"]
+
+[ext_resource type="Script" uid="uid://cfx56e073fsk1" path="res://Scene/SkillSelection/skill_panel.gd" id="1_tqqc7"]
+[ext_resource type="Script" uid="uid://4ssvnjo8sab2" path="res://Scene/SkillSelection/skill_button_controller.gd" id="2_qxmyn"]
+[ext_resource type="FontFile" uid="uid://wef0n03pu4pf" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="2_rwopv"]
+[ext_resource type="ButtonGroup" uid="uid://ceth4idv4cgq7" path="res://Scene/SkillSelection/SkillButtonGroup.tres" id="3_3sq8g"]
+[ext_resource type="FontFile" uid="uid://crg2bc4esm31w" path="res://webfontkit-BoldPixels/boldpixels.woff" id="3_rwopv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3sq8g"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l5yy"]
+bg_color = Color(0.118069015, 0.086129315, 0.45767248, 1)
+
+[node name="SkillPanel" type="PanelContainer" unique_id=1434583630 node_paths=PackedStringArray("skill_button_controller")]
+custom_minimum_size = Vector2(500, 64)
+script = ExtResource("1_tqqc7")
+skill_button_controller = NodePath("SkillButtonController")
+
+[node name="SkillButtonController" type="Control" parent="." unique_id=756486088]
+layout_mode = 2
+script = ExtResource("2_qxmyn")
+
+[node name="SkillPanelMargin" type="MarginContainer" parent="." unique_id=591932467]
+layout_mode = 2
+
+[node name="SkillButton" type="Button" parent="SkillPanelMargin" unique_id=1689477433]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_3sq8g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3l5yy")
+toggle_mode = true
+button_group = ExtResource("3_3sq8g")
+
+[node name="SkillHbox" type="HBoxContainer" parent="SkillPanelMargin/SkillButton" unique_id=604655420]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 64.0
+
+[node name="SkillIconTexture" type="TextureRect" parent="SkillPanelMargin/SkillButton/SkillHbox" unique_id=1206340222]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillVbox" type="VBoxContainer" parent="SkillPanelMargin/SkillButton/SkillHbox" unique_id=785649702]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkillName_Cost" type="HBoxContainer" parent="SkillPanelMargin/SkillButton/SkillHbox/SkillVbox" unique_id=186535288]
+layout_mode = 2
+
+[node name="SkillNameLabel" type="Label" parent="SkillPanelMargin/SkillButton/SkillHbox/SkillVbox/SkillName_Cost" unique_id=3943811]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rwopv")
+theme_override_font_sizes/font_size = 25
+
+[node name="SkillCostLabel" type="Label" parent="SkillPanelMargin/SkillButton/SkillHbox/SkillVbox/SkillName_Cost" unique_id=634455355]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_rwopv")
+
+[node name="SkillDescription" type="Label" parent="SkillPanelMargin/SkillButton/SkillHbox/SkillVbox" unique_id=558836436]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_rwopv")
+autowrap_mode = 3
+
+[connection signal="pressed" from="SkillPanelMargin/SkillButton" to="." method="_on_skill_button_pressed"]

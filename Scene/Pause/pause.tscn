@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://sxahc276f44n"]
+
+[ext_resource type="Script" uid="uid://byt5yi1x3jo55" path="res://Scene/Pause/pause.gd" id="1_bl5uc"]
+[ext_resource type="PackedScene" uid="uid://7m0yy8fh550u" path="res://Scene/fade_transition.tscn" id="2_ahmqj"]
+[ext_resource type="FontFile" uid="uid://crg2bc4esm31w" path="res://webfontkit-BoldPixels/boldpixels.woff" id="2_diydm"]
+
+[node name="Pause" type="Control" unique_id=1698435326]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bl5uc")
+
+[node name="Background" type="ColorRect" parent="." unique_id=965711440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.047058824, 0.05882353, 0.26666668)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=879741976]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 222.0
+offset_right = 418.0
+offset_bottom = 500.0
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1272454096]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_diydm")
+theme_override_font_sizes/font_size = 50
+text = "Resume"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=977319402]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_diydm")
+theme_override_font_sizes/font_size = 50
+text = "Options"
+
+[node name="Save and Quit" type="Button" parent="VBoxContainer" unique_id=1469490182]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_diydm")
+theme_override_font_sizes/font_size = 50
+text = "Save and Quit"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2001677433]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -577.5
+offset_right = 577.5
+offset_bottom = 180.0
+grow_horizontal = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=638643470]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_diydm")
+theme_override_font_sizes/font_size = 100
+text = "Paused"
+
+[node name="fade_transition" parent="." unique_id=1392131087 instance=ExtResource("2_ahmqj")]
+visible = false
+layout_mode = 0
+
+[node name="fade_timer" type="Timer" parent="fade_transition" unique_id=278349327]
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Save and Quit" to="." method="_on_save_and_quit_pressed"]
+[connection signal="timeout" from="fade_transition/fade_timer" to="." method="_on_fade_timer_timeout"]

@@ -1,0 +1,8 @@
+.godot/
+
+*.translation
+
+*.log
+
+export/
+build/

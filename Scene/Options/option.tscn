@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://lr2pqq424a1l"]
+
+[ext_resource type="Script" uid="uid://qgul1oo3fl6y" path="res://Scene/Options/option.gd" id="1_db5h4"]
+[ext_resource type="Texture2D" uid="uid://c4fsoocgo3pmd" path="res://Asset/Background/Background_space_original.png" id="2_llyyc"]
+[ext_resource type="FontFile" uid="uid://wef0n03pu4pf" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="3_bc8sh"]
+[ext_resource type="Script" uid="uid://dhx1yeu04riet" path="res://Scene/Options/option_controller.gd" id="4_6rh2p"]
+
+[sub_resource type="Theme" id="Theme_bc8sh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6rh2p"]
+bg_color = Color(4.5724212e-07, 0.2584379, 0.34188005, 1)
+
+[node name="Option" type="Control" unique_id=2098327137 node_paths=PackedStringArray("option_controller")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_db5h4")
+option_controller = NodePath("OptionController")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1557863681]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 649.0
+texture = ExtResource("2_llyyc")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1811701142]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 94.0
+offset_right = 371.0
+offset_bottom = 200.0
+
+[node name="Difficulty" type="Label" parent="VBoxContainer" unique_id=390283941]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 50
+text = "Difficulty"
+
+[node name="Easy" type="Button" parent="VBoxContainer" unique_id=592844339]
+layout_mode = 2
+theme = SubResource("Theme_bc8sh")
+theme_override_colors/icon_normal_color = Color(2.695322e-06, 0.45403886, 0.55902, 1)
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_6rh2p")
+text = "Easy
+"
+
+[node name="Medium" type="Button" parent="VBoxContainer" unique_id=637352564]
+layout_mode = 2
+theme = SubResource("Theme_bc8sh")
+theme_override_colors/icon_normal_color = Color(2.695322e-06, 0.45403886, 0.55902, 1)
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_6rh2p")
+text = "Medium"
+
+[node name="Hard" type="Button" parent="VBoxContainer" unique_id=1480650864]
+layout_mode = 2
+theme = SubResource("Theme_bc8sh")
+theme_override_colors/icon_normal_color = Color(2.695322e-06, 0.45403886, 0.55902, 1)
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_6rh2p")
+text = "Hard"
+
+[node name="Note" type="Label" parent="VBoxContainer" unique_id=1328137565]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 30
+text = "Cannot change difficulty during gameplay"
+
+[node name="Done" type="Button" parent="VBoxContainer" unique_id=1020994421]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bc8sh")
+theme_override_font_sizes/font_size = 40
+text = "Done"
+
+[node name="OptionController" type="Control" parent="." unique_id=730351049]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_6rh2p")
+
+[connection signal="pressed" from="VBoxContainer/Easy" to="." method="_on_easy_pressed"]
+[connection signal="pressed" from="VBoxContainer/Medium" to="." method="_on_medium_pressed"]
+[connection signal="pressed" from="VBoxContainer/Hard" to="." method="_on_hard_pressed"]
+[connection signal="pressed" from="VBoxContainer/Done" to="." method="_on_done_pressed"]

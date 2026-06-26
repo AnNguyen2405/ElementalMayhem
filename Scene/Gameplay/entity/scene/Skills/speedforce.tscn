@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlfdcbfvtvs5l"]
+
+[ext_resource type="Script" uid="uid://c2dxhx12cnrbf" path="res://Scene/Gameplay/entity/script/Hero/skills/speedforce.gd" id="1_tly15"]
+
+[node name="Speedforce" type="Node2D" unique_id=1725269328]
+script = ExtResource("1_tly15")

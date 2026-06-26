@@ -1,0 +1,5 @@
+This folder contains:
+	WeaponStorage.gd: store weapon_array from APIcaller and 
+	WeaponAPIcaller.tscn: Consist of WeaponAPICaller node (Control) and WeaponRequest(HTTPRequest)
+	weapon_api_caller.gd: set logic to handle the reply from FastAPI server
+WeaponStorage has a child node of WeaponAPIcaller

@@ -1,0 +1,43 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ElementalMayhem"
+run/main_scene="uid://bu8tetwqivlet"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://s5pqebhuov56"
+ComboManager="*uid://w5ksva260x46"
+WeaponStorage="*uid://chi5n6nkk7j6q"
+ImageManager="*uid://by0lqpqwv0teo"
+GameplayManager="*uid://dkesg7ffg3i26"
+LoadoutManager="*uid://c7w5tb106ee3p"
+LevelDirector="*uid://ce2oait8s0tn"
+ChunkFactory="*uid://dseudvacycikg"
+ScoreManager="*uid://b2bnqgkc5u57o"
+CharacterManager="*uid://wkh5gv46qrnv"
+LootManager="*uid://bi1ohi6d7475c"
+EventManager="*uid://cdqt8la11jgu1"
+
+[display]
+
+window/stretch/mode="viewport"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

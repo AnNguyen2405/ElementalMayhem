@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://clrqie334a0ct"]
+
+[sub_resource type="GDScript" id="GDScript_li3gl"]
+script/source = "extends Control
+
+func _on_try_again_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_return_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://MainMenu/mainmenu.tscn\")
+"
+
+[node name="GameOver" type="Control" unique_id=738333634]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_li3gl")
+
+[node name="GameOverCenterContainer" type="CenterContainer" parent="." unique_id=700127422]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1150.0
+offset_bottom = 650.0
+
+[node name="GameOverVBoxContainer" type="VBoxContainer" parent="GameOverCenterContainer" unique_id=1447827969]
+layout_mode = 2
+
+[node name="GameOverCenterContainer2" type="CenterContainer" parent="GameOverCenterContainer/GameOverVBoxContainer" unique_id=1618219500]
+layout_mode = 2
+
+[node name="GameOver" type="Label" parent="GameOverCenterContainer/GameOverVBoxContainer/GameOverCenterContainer2" unique_id=782334945]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER"
+
+[node name="TryAgain" type="Button" parent="GameOverCenterContainer/GameOverVBoxContainer" unique_id=1070229504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Try Again"
+
+[node name="Return" type="Button" parent="GameOverCenterContainer/GameOverVBoxContainer" unique_id=2060855387]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Return"
+
+[connection signal="pressed" from="GameOverCenterContainer/GameOverVBoxContainer/TryAgain" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="GameOverCenterContainer/GameOverVBoxContainer/Return" to="." method="_on_return_pressed"]

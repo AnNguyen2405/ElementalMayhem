@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bu8tetwqivlet"]
+
+[ext_resource type="Script" uid="uid://7tg20bygy7hw" path="res://Scene/MainMenu/MainMenu.gd" id="1_3fbfh"]
+[ext_resource type="Texture2D" uid="uid://c4fsoocgo3pmd" path="res://Asset/Background/Background_space_original.png" id="2_dyopx"]
+[ext_resource type="FontFile" uid="uid://wef0n03pu4pf" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="2_lxudj"]
+[ext_resource type="PackedScene" uid="uid://7m0yy8fh550u" path="res://Scene/fade_transition.tscn" id="4_dyopx"]
+[ext_resource type="FontFile" uid="uid://ctbc46p7sccy7" path="res://webfontkit-BoldPixels/boldpixels.woff2" id="5_0s2x3"]
+
+[sub_resource type="Theme" id="Theme_62e2m"]
+
+[node name="MainMenu" type="Control" unique_id=1393242723]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3fbfh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1176285894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dyopx")
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=652973949]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 187.0
+offset_right = 1151.0
+offset_bottom = 760.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=782177572]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme = SubResource("Theme_62e2m")
+
+[node name="Continue" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1505292890]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 30
+text = "Continue"
+
+[node name="New Game" type="Button" parent="CenterContainer/VBoxContainer" unique_id=530283159]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 30
+text = "New Game"
+
+[node name="Options" type="Button" parent="CenterContainer/VBoxContainer" unique_id=298845566]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1837031222]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="Title" type="CenterContainer" parent="." unique_id=1567270136]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 330.0
+
+[node name="Title" type="Label" parent="Title" unique_id=532408315]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 100
+text = "Elemental Mayhem"
+horizontal_alignment = 1
+
+[node name="Version" type="Label" parent="." unique_id=1903848421]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 624.0
+offset_right = 350.0
+offset_bottom = 647.0
+theme_override_fonts/font = ExtResource("2_lxudj")
+theme_override_font_sizes/font_size = 20
+text = "Version: 0.0.1"
+
+[node name="ScoreContainer" type="VBoxContainer" parent="." unique_id=1883636424]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -181.0
+offset_top = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="GlobalLabel" type="Label" parent="ScoreContainer" unique_id=814954398]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_0s2x3")
+theme_override_font_sizes/font_size = 20
+text = "Highest all the time:"
+
+[node name="ScoreGlobal" type="Label" parent="ScoreContainer" unique_id=1491471412]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_0s2x3")
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="LocalLabel" type="Label" parent="ScoreContainer" unique_id=1514831689]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_0s2x3")
+theme_override_font_sizes/font_size = 20
+text = "Highest this session:"
+
+[node name="ScoreLocal" type="Label" parent="ScoreContainer" unique_id=1067103047]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_0s2x3")
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="fade_transition" parent="." unique_id=1392131087 instance=ExtResource("4_dyopx")]
+visible = false
+layout_mode = 0
+
+[node name="fade_timer" type="Timer" parent="fade_transition" unique_id=1771522991]
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="fade_transition/fade_timer" to="." method="_on_fade_timer_timeout"]

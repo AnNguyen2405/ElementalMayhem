@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://bgebt6ljr4660"]
+
+[ext_resource type="Script" uid="uid://dt3wxvy12jlwp" path="res://Scene/Death/death.gd" id="1_kle3k"]
+[ext_resource type="FontFile" uid="uid://crg2bc4esm31w" path="res://webfontkit-BoldPixels/boldpixels.woff" id="1_qmbki"]
+[ext_resource type="PackedScene" uid="uid://7m0yy8fh550u" path="res://Scene/fade_transition.tscn" id="3_e6s8b"]
+
+[sub_resource type="Animation" id="Animation_ps76x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qmbki"]
+resource_name = "death_fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.02617561, 0.026175609, 0.026175609, 0), Color(0.039215688, 0.08235294, 0.02745098, 0.3764706)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kle3k"]
+_data = {
+&"RESET": SubResource("Animation_ps76x"),
+&"death_fade_in": SubResource("Animation_qmbki")
+}
+
+[sub_resource type="Animation" id="Animation_kle3k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterBox/VBoxContainer/Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.047058824, 0.11372549, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7y4p8"]
+resource_name = "label_fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterBox/VBoxContainer/Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.047058824, 0.11372549, 0), Color(1, 0.047058824, 0.11372549, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l2rew"]
+_data = {
+&"RESET": SubResource("Animation_kle3k"),
+&"label_fade_in": SubResource("Animation_7y4p8")
+}
+
+[sub_resource type="Theme" id="Theme_w4aw0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmbki"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kle3k"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_haa1u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Try again:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Try again:theme_override_styles/normal:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.101960786, 0.101960786, 0.101960786, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Quit:theme_override_colors/font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Quit:theme_override_styles/normal:bg_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.101960786, 0.101960786, 0.101960786, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hqpin"]
+resource_name = "option_fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Try again:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333336, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Try again:theme_override_styles/normal:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.101960786, 0.101960786, 0.101960786, 0), Color(0.101960786, 0.101960786, 0.101960786, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Quit:theme_override_colors/font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Quit:theme_override_styles/normal:bg_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.101960786, 0.101960786, 0.101960786, 0), Color(0.101960786, 0.101960786, 0.101960786, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ebuid"]
+_data = {
+&"RESET": SubResource("Animation_haa1u"),
+&"option_fade_in": SubResource("Animation_hqpin")
+}
+
+[node name="Screen" type="ColorRect" unique_id=1986335409]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("1_kle3k")
+metadata/_edit_use_anchors_ = true
+
+[node name="death_animation" type="AnimationPlayer" parent="." unique_id=1836980450]
+libraries/ = SubResource("AnimationLibrary_kle3k")
+
+[node name="CenterBox" type="CenterContainer" parent="." unique_id=795443931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterBox" unique_id=19500975]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterBox/VBoxContainer" unique_id=275485648]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.047058824, 0.11372549, 0)
+theme_override_fonts/font = ExtResource("1_qmbki")
+theme_override_font_sizes/font_size = 80
+text = "YOU DIED"
+
+[node name="death_label_animation" type="AnimationPlayer" parent="CenterBox/VBoxContainer/Label" unique_id=1838529137]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_l2rew")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterBox/VBoxContainer" unique_id=664200907]
+layout_mode = 2
+theme = SubResource("Theme_w4aw0")
+
+[node name="Try again" type="Button" parent="CenterBox/VBoxContainer/VBoxContainer2" unique_id=1679004324]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_fonts/font = ExtResource("1_qmbki")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qmbki")
+text = "Try Again"
+
+[node name="Quit" type="Button" parent="CenterBox/VBoxContainer/VBoxContainer2" unique_id=1856758517]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_fonts/font = ExtResource("1_qmbki")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_kle3k")
+text = "Quit"
+
+[node name="death_option_animation" type="AnimationPlayer" parent="CenterBox/VBoxContainer/VBoxContainer2" unique_id=1185947838]
+libraries/ = SubResource("AnimationLibrary_ebuid")
+
+[node name="fade_transition" parent="." unique_id=1392131087 instance=ExtResource("3_e6s8b")]
+visible = false
+layout_mode = 0
+
+[node name="fade_timer" type="Timer" parent="fade_transition" unique_id=1405211528]
+
+[connection signal="pressed" from="CenterBox/VBoxContainer/VBoxContainer2/Try again" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="CenterBox/VBoxContainer/VBoxContainer2/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="fade_transition/fade_timer" to="." method="_on_fade_timer_timeout"]

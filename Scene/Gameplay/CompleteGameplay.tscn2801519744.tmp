@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://gug2jh1ukgvj"]
+
+[ext_resource type="PackedScene" uid="uid://crmw1f1uttbrg" path="res://Scene/Gameplay/GameplayScene/gameplay.tscn" id="1_ofl24"]
+[ext_resource type="Script" uid="uid://do5yv42qvqvqp" path="res://Scene/Gameplay/complete_gameplay.gd" id="1_wxmjg"]
+[ext_resource type="Script" uid="uid://bwilq31wxs7vm" path="res://Scene/Gameplay/Map/map_manager.gd" id="2_wxmjg"]
+[ext_resource type="PackedScene" uid="uid://b5gddaejdf17x" path="res://Scene/Gameplay/entity/Scene/hero.tscn" id="3_wxmjg"]
+[ext_resource type="PackedScene" uid="uid://b2cwfm776whmr" path="res://Scene/Gameplay/entity/Scene/Enemies/toxicshroom_spawn_manager.tscn" id="5_ouu36"]
+[ext_resource type="PackedScene" uid="uid://bdqry02f2h1bt" path="res://Scene/Gameplay/entity/Scene/Enemies/swampling_spawn_manager.tscn" id="6_c10w2"]
+[ext_resource type="PackedScene" uid="uid://qypryysh66h4" path="res://Scene/Gameplay/entity/Scene/Enemies/mushroom_spawn_manager.tscn" id="7_d8wvb"]
+
+[node name="CompleteGameplay" type="Node2D" unique_id=2001697664]
+script = ExtResource("1_wxmjg")
+
+[node name="Map" type="Node2D" parent="." unique_id=1244856639]
+script = ExtResource("2_wxmjg")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1217187438]
+
+[node name="Gameplay" parent="HUD" unique_id=126913804 instance=ExtResource("1_ofl24")]
+size_flags_horizontal = 4
+
+[node name="Hero" parent="." unique_id=662806253 instance=ExtResource("3_wxmjg")]
+
+[node name="Camera2D" type="Camera2D" parent="Hero" unique_id=1750992267]
+
+[node name="ToxicShroomSpawnManager" parent="." unique_id=975526276 instance=ExtResource("5_ouu36")]
+
+[node name="SwamplingSpawnManager" parent="." unique_id=692771738 instance=ExtResource("6_c10w2")]
+
+[node name="MushroomSpawnManager" parent="." unique_id=1263299025 instance=ExtResource("7_d8wvb")]

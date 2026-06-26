@@ -1,0 +1,6 @@
+Weapons: Glock 1
+Weapons: Revolver 2
+Weapons: Rifle 3
+Weapons: Shotgun 4
+Weapons: Sniper 5
+Weapons: Submachine 6
