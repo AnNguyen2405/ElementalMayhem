@@ -27,3 +27,11 @@ Persistent player accounts, scores, and cumulative stats
 Combo-based damage calculation
 Leaderboard of top players
 Cloud deployment on Azure
+
+| Name   | Role     |
+|--------|----------|
+| Nguyen Thanh An  | Developed the back-end structure, Azure implementation of FastAPI and MySQL server as well as database design. Combined all parts together |
+| Vu Gia Bao | Develop the map design and infinite map spawning mechanism |
+| Doan Ngoc Bao | Developed weapons, bullet types and power sources and their specific combination |
+| Le Huy Thinh | Develop main characters, enemy types and enemy spawning mechanism |
+| Tram  Dinh Khoa | Develop character skills and maintain the integrity between characters and loadouts (including weapons, bullet types, power sources and skills) |
